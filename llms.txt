@@ -1,0 +1,27 @@
+# Aayush Poudel
+
+> Aayush Poudel is a machine learning and web developer, graphic designer and video editor in Kathmandu, Nepal. He studies for a Bachelor in Information Technology and works as a graphic designer and video editor at Saral Shikshya Academy.
+
+## About
+
+- Based in Kathmandu, Nepal.
+- Graphic designer and video editor at Saral Shikshya Academy since December 2025. Before that, May to December 2025, at Samrajya Digital.
+- Studying for a Bachelor in Information Technology. Final-year project: MeroKrishi.
+- Design and video tools: Photoshop, Illustrator, Canva, Premiere Pro, After Effects, CapCut.
+- Code: Python, scikit-learn, PyTorch, FastAPI, Node.js, Docker.
+
+## Projects
+
+- [MeroKrishi](https://github.com/aayushpoudel877-collab/MeroKrishi): crop advice and vegetable price forecasts for Nepali farmers, using Kalimati wholesale market data. Python, scikit-learn, FastAPI, React. Final-year project.
+- [Hisab Kitab](https://github.com/aayushpoudel877-collab/patchatlas): a bill and repayment ledger in Nepalese rupees for web and Android, with on-device OCR.
+- [SentinelVision](https://github.com/aayushpoudel877-collab/sentinelvision-waste-classifier): sorts photos of waste into cardboard, glass, metal, paper, plastic and trash, with a classical baseline and a transfer-learning CNN. PyTorch, FastAPI, Streamlit.
+- [GRE Study Room](https://github.com/aayushpoudel877-collab/gre-study-room): a GRE tutor in the browser with 41 lessons, 60 vocabulary cards and practice tracked across 22 skills.
+- [Nexus AI platform](https://github.com/aayushpoudel877-collab/nexus-ai-platform): a platform for running AI research and ML models, with human approval steps before autonomous actions.
+- [Diabetes prediction](https://github.com/aayushpoudel877-collab/diabetes-prediction-ml): predicts diabetes from the Pima Indians dataset.
+
+## Links
+
+- [Website](https://aayushpoudel10.com.np/)
+- [Design portfolio](https://aayushpoudel877-collab.github.io/personal-portfolio/)
+- [GitHub](https://github.com/aayushpoudel877-collab)
+- Email: aayushpoudel877@gmail.com
