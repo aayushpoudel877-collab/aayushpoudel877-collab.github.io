@@ -7,7 +7,7 @@
 <meta name="description" content="Aayush Poudel builds machine learning projects and web apps, and designs graphics and edits video, in Kathmandu.">
 <meta property="og:title" content="Aayush Poudel">
 <meta property="og:description" content="ML and web developer. Graphic designer and video editor in Kathmandu.">
-<meta property="og:image" content="https://aayushpoudel877-collab.github.io/work/poster-design-japan-promo.jpg">
+<meta property="og:image" content="https://aayushpoudel877-collab.github.io/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -54,14 +54,14 @@ kbd { font: 600 12px Consolas, monospace; padding: 1px 6px; border: 1px solid rg
 .stage { position: relative; padding: clamp(28px, 5vh, 56px) var(--pad) 0; display: grid; place-items: start center; }
 .hero h1 { position: relative; z-index: 1; width: 100%; text-transform: uppercase; font-weight: 700; letter-spacing: -.045em; line-height: .8; text-align: center; background: linear-gradient(180deg, #FFFFFF 15%, #9AA6BD 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero h1 span { display: inline-block; white-space: nowrap; font-size: var(--fit, 19vw); }
-.piece { position: absolute; z-index: 2; left: 50%; top: clamp(110px, 21vw, 300px); width: clamp(170px, 26vw, 380px); aspect-ratio: 1; translate: -50% 0; perspective: 1000px; }
-.piece .frame { position: absolute; inset: 0; transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, -6deg)) rotateZ(-2deg); transition: transform .6s var(--ease); transform-style: preserve-3d; }
-.piece img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(.97); transition: opacity .9s var(--ease), transform 1.2s var(--ease); box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, 0 50px 60px -30px rgb(0 0 0 / .9), 0 20px 40px -20px rgb(0 0 0 / .6); }
-.piece img.on { opacity: 1; transform: none; }
-.ground { position: absolute; left: 50%; bottom: -14%; width: 90%; height: 16%; translate: -50% 0; background: radial-gradient(closest-side, rgb(0 0 0 / .85), transparent); filter: blur(6px); z-index: -1; }
-.caption { position: absolute; left: 0; right: 0; bottom: -26%; text-align: center; font-size: 13px; color: var(--night-muted); white-space: nowrap; }
+.avatar { position: absolute; z-index: 2; left: 50%; top: clamp(60px, 9.5vw, 150px); width: clamp(230px, 31vw, 470px); aspect-ratio: 665 / 900; translate: -50% 0; }
+.avatar img, .avatar canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.avatar canvas { opacity: 0; transition: opacity .6s; }
+.avatar.gl canvas { opacity: 1; } .avatar.gl img { opacity: 0; }
+.avatar::before { content: ""; position: absolute; inset: 8% -20% 20%; background: radial-gradient(closest-side, rgb(140 165 255 / .22), transparent); z-index: -1; filter: blur(10px); }
+.ground { position: absolute; left: 50%; bottom: -3%; width: 92%; height: 9%; translate: -50% 0; background: radial-gradient(closest-side, rgb(0 0 0 / .9), transparent); filter: blur(5px); z-index: -1; }
 .corners { position: relative; z-index: 3; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vh, 40px) 24px; margin: clamp(28px, 6vh, 64px) 0 clamp(28px, 5vh, 48px); }
-.corner { max-width: 22ch; font-size: 15px; line-height: 1.4; }
+.corner { max-width: 20ch; font-size: 15px; line-height: 1.4; }
 .corner.tr, .corner.br { justify-self: end; text-align: right; }
 .corner dt { color: var(--night-muted); font-size: 13px; margin-bottom: 2px; }
 .corner dd { font-weight: 600; }
@@ -108,33 +108,22 @@ section + section { border-top: var(--line); }
 @keyframes pop { from { opacity: 0; transform: translateY(10px); } }
 [hidden] { display: none !important; }
 
-/* work gallery */
-.tools { margin-top: 18px; color: var(--muted); }
+/* design: information and a link out */
+.work-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.btn.go { margin-top: 28px; background: var(--ink); color: var(--paper); min-height: 56px; padding: 0 28px; font-size: 18px; transition: transform .2s var(--ease); }
+.btn.go:hover { transform: translateY(-2px); }
+.note { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.figs > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.figs dt { color: var(--muted); }
+.figs dd { font: 700 clamp(28px, 3vw, 40px)/1 var(--head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.clients { margin-top: clamp(48px, 8vh, 80px); }
+.clients h3 { margin-bottom: 14px; }
+.clients ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 0 32px; }
+.clients li { padding: 12px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.clients b { display: block; font-family: var(--head); font-size: 19px; }
+.clients span { color: var(--muted); font-size: 15px; }
+.tools { margin-top: 24px; color: var(--muted); }
 .tools b { color: var(--ink); }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: clamp(16px, 2vw, 28px); }
-.tile { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 10px; }
-.tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
-.tile .thumb { position: relative; aspect-ratio: 1; overflow: hidden; background: #fff; }
-.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
-.tile[data-cat="logo"] img { object-fit: contain; padding: 12%; }
-.tile:hover img { transform: scale(1.04); }
-.tile .play { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgb(9 11 16 / .7); backdrop-filter: blur(6px); display: grid; place-items: center; }
-.tile .play svg { width: 16px; height: 16px; fill: #fff; margin-left: 3px; }
-.tile b { font: 700 18px var(--head); letter-spacing: -.01em; }
-.tile small { display: block; color: var(--muted); font-size: 14px; }
-dialog.viewer { width: min(1000px, calc(100vw - 24px)); max-height: calc(100svh - 24px); margin: auto; padding: 0; border: 0; background: var(--night); color: var(--night-ink); overflow: hidden; }
-dialog.viewer::backdrop { background: rgb(5 6 10 / .82); backdrop-filter: blur(4px); }
-.viewer .vbody { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-.viewer .media { background: #000; display: grid; place-items: center; min-height: 300px; max-height: calc(100svh - 24px); }
-.viewer .media img, .viewer .media video { max-height: calc(100svh - 24px); width: 100%; object-fit: contain; }
-.viewer .info { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
-.viewer .info h3 { font-size: 30px; }
-.viewer .info small { color: var(--night-muted); font-size: 15px; }
-.viewer .info p { color: #C9CFDB; }
-.viewer .vnav { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; }
-.viewer .vnav button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .2); background: none; color: inherit; cursor: pointer; }
-.viewer .vnav button:hover { background: rgb(255 255 255 / .1); }
-.viewer .vnav .x { margin-left: auto; }
 
 /* about and experience */
 .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 72px); }
@@ -198,8 +187,7 @@ body[data-mode="craft"] .hero { background: radial-gradient(ellipse 55% 60% at 5
 @media (max-width: 900px) {
   .proj, .about-grid { grid-template-columns: 1fr; }
   .skills { grid-template-columns: repeat(2, 1fr); }
-  .viewer .vbody { grid-template-columns: 1fr; }
-  .viewer .media, .viewer .media img, .viewer .media video { max-height: 60svh; }
+  .work-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .nav .mark, .kbtn { display: none; }
@@ -207,7 +195,7 @@ body[data-mode="craft"] .hero { background: radial-gradient(ellipse 55% 60% at 5
   .nav ul a { padding: 0 6px; font-size: 15px; }
   .hero { min-height: auto; }
   .stage { padding-bottom: 0; }
-  .piece { position: relative; left: auto; top: auto; translate: 0 -7%; margin-bottom: 30px; width: 54vw; }
+  .avatar { position: relative; left: auto; top: auto; translate: 0 -10%; margin-bottom: -6%; width: 64vw; }
   .corners { margin-top: 28px; }
   .rows li { grid-template-columns: 1fr; gap: 2px; }
   .skills { grid-template-columns: 1fr; }
@@ -245,17 +233,11 @@ body[data-mode="craft"] .hero { background: radial-gradient(ellipse 55% 60% at 5
     <div class="stage">
       <h1 id="name"><span>Aayush</span> <span>Poudel</span></h1>
 
-      <figure class="piece" aria-label="Design work by Aayush, changing every few seconds">
-        <div class="frame" id="frame">
-          <img class="on" src="work/poster-design-japan-promo.jpg" alt="Study in Japan poster for Abroad Gate" width="600" height="600">
-          <img src="work/poster-design-sport.jpg" alt="Predict and Win cricket post for Saral Shikshya" width="600" height="600" loading="lazy">
-          <img src="work/poster-design-cristmash-ad.jpg" alt="NEB tuition Christmas offer for Biggyaan" width="600" height="600" loading="lazy">
-          <img src="work/poster-design-contry-promo3.jpg" alt="Study in UK poster for Samrajya" width="600" height="600" loading="lazy">
-          <img src="work/poster-design-festive-post-env.jpg" alt="World Environment Day post for Samrajya" width="600" height="600" loading="lazy">
-        </div>
+      <div class="avatar" id="avatar">
+        <img id="avatar-img" src="avatar.webp" alt="Illustrated portrait of Aayush Poudel" width="665" height="900">
+        <canvas id="avatar-gl" aria-hidden="true"></canvas>
         <div class="ground" aria-hidden="true"></div>
-        <figcaption class="caption" id="caption" aria-hidden="true">Study in Japan, for Abroad Gate</figcaption>
-      </figure>
+      </div>
 
       <dl class="corners">
         <div class="corner tl"><dt>Code</dt><dd>ML models and web apps, 10 projects on GitHub</dd></div>
@@ -368,20 +350,34 @@ body[data-mode="craft"] .hero { background: radial-gradient(ellipse 55% 60% at 5
 
   <section id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <h2 id="work-h">Design and video</h2>
-      <p class="lede">Posters, logos, standees, motion graphics and video edits for Saral Shikshya, Samrajya, Abroad Gate, Biggyaan and College Guide Nepal. Click any piece to see it large; videos play.</p>
-      <p class="tools"><b>Design:</b> Photoshop, Illustrator, Canva. <b>Video:</b> Premiere Pro, After Effects, CapCut.</p>
-      <div class="filters" role="group" aria-label="Filter design work" id="wfilters">
-        <button type="button" data-w="all" aria-pressed="true">All</button>
-        <button type="button" data-w="poster" aria-pressed="false">Posters</button>
-        <button type="button" data-w="logo" aria-pressed="false">Logos</button>
-        <button type="button" data-w="motion" aria-pressed="false">Motion</button>
-        <button type="button" data-w="video" aria-pressed="false">Video editing</button>
-        <button type="button" data-w="print" aria-pressed="false">Standees and banners</button>
+      <div class="work-grid">
+        <div>
+          <h2 id="work-h">Design and video</h2>
+          <p class="lede">I have designed in-house for marketing teams since May 2025: posters, logos, standees, motion graphics and video edits for schools, study-abroad agencies and shops in Kathmandu.</p>
+          <a class="btn go" href="https://aayushpoudel877-collab.github.io/personal-portfolio/">Open the design portfolio</a>
+          <p class="note">Every piece, with the videos, is on my design portfolio site.</p>
+        </div>
+        <dl class="figs">
+          <div><dt>Posters</dt><dd>15</dd></div>
+          <div><dt>Motion graphics</dt><dd>9</dd></div>
+          <div><dt>Logos</dt><dd>5</dd></div>
+          <div><dt>Video edits</dt><dd>4</dd></div>
+          <div><dt>Standees and banners</dt><dd>4</dd></div>
+        </dl>
       </div>
-      <p class="count" style="margin-bottom:28px"><span id="wcount"></span> pieces shown</p>
-      <div class="gallery" id="gallery"></div>
-      <noscript><p><a href="https://aayushpoudel877-collab.github.io/personal-portfolio/">See the design portfolio</a></p></noscript>
+      <div class="clients">
+        <h3>Made for</h3>
+        <ul>
+          <li><b>Saral Shikshya Academy</b><span>In-house, Dec 2025 to now</span></li>
+          <li><b>Samrajya Digital</b><span>In-house, May to Dec 2025</span></li>
+          <li><b>Samrajya Education</b><span>Posters, banner and reels</span></li>
+          <li><b>Abroad Gate</b><span>Posters and reels</span></li>
+          <li><b>Biggyaan</b><span>Posters and reels</span></li>
+          <li><b>College Guide Nepal</b><span>Logo, posters and reels</span></li>
+          <li><b>Himmcom Outlet</b><span>Product posts</span></li>
+        </ul>
+        <p class="tools"><b>Design:</b> Photoshop, Illustrator, Canva. <b>Video:</b> Premiere Pro, After Effects, CapCut.</p>
+      </div>
     </div>
   </section>
 
@@ -452,21 +448,6 @@ body[data-mode="craft"] .hero { background: radial-gradient(ellipse 55% 60% at 5
   <ul id="plist" role="listbox"></ul>
   <p class="phelp">Up and down to move, Enter to open, Esc to close</p>
 </dialog>
-<dialog class="viewer" id="viewer" aria-labelledby="vt">
-  <div class="vbody">
-    <div class="media" id="vmedia"></div>
-    <div class="info">
-      <small id="vk"></small>
-      <h3 id="vt"></h3>
-      <p id="vd"></p>
-      <div class="vnav">
-        <button type="button" id="vprev">Previous</button>
-        <button type="button" id="vnext">Next</button>
-        <button type="button" class="x" id="vclose">Close</button>
-      </div>
-    </div>
-  </div>
-</dialog>
 <footer><div class="wrap">© 2026 Aayush Poudel</div></footer>
 
 <script>
@@ -495,19 +476,66 @@ function setMode(m) {
 modeBtns.forEach(b => b.addEventListener('click', () => { setMode(b.dataset.mode); toast(b.textContent + ' style'); }));
 try { setMode(localStorage.getItem('mode') || ''); } catch {}
 
-// the one living hero moment: work pieces cycle and lean toward the pointer
-const pieces = $$('#frame img'), cap = $('#caption'), frame = $('#frame');
-const capText = ['Study in Japan, for Abroad Gate', 'Predict and Win, for Saral Shikshya', 'NEB tuition Christmas offer, for Biggyaan', 'Study in UK, for Samrajya', 'World Environment Day, for Samrajya'];
-let cur = 0, heroVisible = true;
-new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe($('.hero'));
-if (!calm) setInterval(() => {
-  if (!heroVisible || document.hidden) return;
-  pieces[cur].classList.remove('on'); cur = (cur + 1) % pieces.length; pieces[cur].classList.add('on'); cap.textContent = capText[cur];
-}, 3600);
-if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) $('.hero').addEventListener('pointermove', e => {
-  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-  frame.style.setProperty('--ry', (x * 14 - 6) + 'deg'); frame.style.setProperty('--rx', (4 - y * 10) + 'deg');
-});
+// hero avatar: depth-map parallax in WebGL, the head turns toward the pointer
+(function avatar3d() {
+  const box = $('#avatar'), cv = $('#avatar-gl'), img = $('#avatar-img');
+  const gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: true });
+  if (!gl) return; // the plain image stays
+  const vs = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x, -p.y) * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
+  const fs = `precision mediump float;
+    uniform sampler2D img, dep; uniform vec2 m; uniform vec2 px; varying vec2 uv;
+    void main(){
+      vec4 d = texture2D(dep, uv);
+      float k = mix(.3, 1., d.g);                       // head moves more than the shirt
+      vec2 off = m * ((d.r - .3) * .085 * k + .02 * d.g);   // near parts shift most; the whole head leans toward the pointer
+      vec2 suv = uv - off;
+      vec4 c = texture2D(img, suv);
+      vec2 g = vec2(texture2D(dep, suv + vec2(px.x, 0.)).r - texture2D(dep, suv - vec2(px.x, 0.)).r,
+                    texture2D(dep, suv + vec2(0., px.y)).r - texture2D(dep, suv - vec2(0., px.y)).r);
+      float light = 1. + dot(normalize(vec3(-g * 6., 1.)).xy, vec2(m.x, -m.y)) * .12 * d.g;   // side facing the pointer catches light
+      gl_FragColor = vec4(c.rgb * light, c.a);
+    }`;
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = (unit, im) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); };
+  const uM = gl.getUniformLocation(pr, 'm');
+  gl.uniform1i(gl.getUniformLocation(pr, 'img'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'dep'), 1);
+  const depth = new Image(); depth.src = 'avatar-depth.png';
+  const color = new Image(); color.src = img.currentSrc || img.src;
+  let tx = 0, ty = 0, x = 0, y = 0, pointer = false, t0 = performance.now(), running = false;
+  function size() { const r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * dpr; cv.height = r.height * dpr; gl.viewport(0, 0, cv.width, cv.height); }
+  function frame(t) {
+    if (!pointer) { const s = (t - t0) / 1000; tx = Math.sin(s * .6) * .45; ty = Math.sin(s * .45) * .2; }   // idle sway until the pointer arrives
+    x += (tx - x) * .08; y += (ty - y) * .08;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(uM, x, y); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (running) requestAnimationFrame(frame);
+  }
+  function start() { if (!running && !calm) { running = true; requestAnimationFrame(frame); } }
+  Promise.all([color.decode(), depth.decode()]).then(() => {
+    size(); tex(0, color); tex(1, depth);
+    gl.uniform2f(gl.getUniformLocation(pr, 'px'), 1 / depth.width, 1 / depth.height);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    box.classList.add('gl'); frame(performance.now()); start();
+  }).catch(() => {});
+  addEventListener('resize', () => { size(); if (!running) frame(performance.now()); });
+  addEventListener('pointermove', e => {
+    const r = box.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .35;
+    tx = Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth / 2)));
+    ty = Math.max(-1, Math.min(1, (e.clientY - cy) / (innerHeight / 2)));
+    pointer = true;
+  }, { passive: true });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); else running = false; }).observe(box);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else start(); });
+})();
 
 // project filters: category buttons, plus any tag or matching skill
 const items = $$('[data-cat]').filter(el => !el.classList.contains('tile')), catBtns = $$('[data-filter]');
@@ -531,80 +559,6 @@ $$('#projects .tags li').forEach(li => { const t = li.textContent, b = document.
 $$('.skills li').forEach(li => { const t = li.textContent; if (!tagSet.has(t.toLowerCase())) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'skill'; b.textContent = t; b.title = `Show projects using ${t}`; li.textContent = ''; li.append(b); b.addEventListener('click', () => { tag = t; cat = 'all'; apply(); $('#projects').scrollIntoView({ behavior: smooth }); }); });
 $('#clear-tag').addEventListener('click', () => { tag = ''; apply(); });
 
-// design work gallery and viewer (from the design portfolio's data.json)
-const W = [
-  ['motion','Personal brand intro','','Self-intro reel: kinetic type, a silhouette reveal, a spinning skills wheel and fast brand-card cuts.','motion-graphic-personal-brand-intro'],
-  ['motion','Study in Japan reel','Abroad Gate','Animated intake reel with bilingual kinetic type and a cherry-blossom palette.','motion-graphic-abroad-gate-study-in-japan-reel'],
-  ['motion','Christmas offer reel','Biggyaan',"Gift-box reveal and festive motion for the NEB tuition app's holiday offer.",'motion-graphic-biggyaan-christmas-offer-reel'],
-  ['motion','Admission promo','College Guide Nepal','A group-chat story told in motion: friends asking which college to join.','motion-graphic-college-guide-nepal-admission-promo'],
-  ['motion','+2 tuition classes','Saral Shikshya','Typographic reel announcing Plus Two classes, built around one bold number.','motion-graphic-reel-tuition-classes'],
-  ['motion','Study in Australia','Samrajya','Short destination promo with layered skyline and title animation.','motion-graphic-abroad-promo'],
-  ['motion','Logo showcase','Samrajya','Eight-second agency reel presenting a set of logo projects.','motion-graphic-brand-maing'],
-  ['motion','Accounting demo class','','Explainer-style promo animating debit and credit for a free demo class.','motion-graphic-account-demo-promo'],
-  ['motion','Lyric edit','','Mood edit pairing close-up footage with handwritten-style lyric captions.','motion-graphic-video'],
-  ['poster','NEB tuition Christmas offer','Biggyaan','App offer post with 3D phone, gifts and a seasonal headline.','poster-design-cristmash-ad.jpg'],
-  ['poster','Predict & Win','Saral Shikshya','NPL final engagement post with team crests and cash-prize mechanics.','poster-design-sport.jpg'],
-  ['poster','Study in Japan','Abroad Gate','Intake poster with Japanese landmarks and counselling details.','poster-design-japan-promo.jpg'],
-  ['poster','Rank 1 congratulations','Saral Shikshya','Result post celebrating a CEE B.Sc. Nursing topper.','poster-design-congrulation-post.jpg'],
-  ['poster','Entrance preparation 2084','Saral Shikshya','B.Sc. CSIT and Engineering class launch with physical and online options.','poster-design-facebook-post.jpg'],
-  ['poster','Study in UK','Samrajya',"Master's degree offer with key requirements set in quick-read badges.",'poster-design-contry-promo3.jpg'],
-  ['poster','Japanese N4 classes','Abroad Gate','Language course poster with feature list and limited-seat call to action.','poster-design-japanpromo.jpg'],
-  ['poster','Study in Australia','Samrajya','Destination poster with Sydney skyline and visa highlights.','poster-design-contry-promo.jpg'],
-  ['poster','Laxmi Puja greeting','College Guide Nepal','Tihar greeting with marigold garlands and Devanagari lettering.','poster-design-festive-post.jpg'],
-  ['poster','Admission open','Saral Shikshya','Entrance class admission post with a 50% early discount.','poster-design-promotion-ad.jpg'],
-  ['poster','Lenovo LOQ offer','','Retail product post for a gaming laptop with specs and festive gifts.','poster-design-product.jpg'],
-  ['poster','Study abroad','Samrajya','Multi-country poster for India, UK, Australia, USA and Bangladesh.','poster-design-country-promo-2.jpg'],
-  ['poster','Study abroad intake','Samrajya','Australia, USA, UK and Korea in one flag-led layout.','poster-design-promo-country.jpg'],
-  ['poster','Digital experiences','Samrajya','Agency brand post showing print and screen work together.','poster-design-brand-promotion.jpg'],
-  ['poster','World Environment Day','Samrajya','Awareness post: a globe plugged into a mouse cable, growing leaves.','poster-design-festive-post-env.jpg'],
-  ['logo','Pahadi Coffee House','','Mountain-in-a-cup mark with a warm slab wordmark.','logo-design-coffee.png'],
-  ['logo','Jeevan Mart','','Retail wordmark where the J doubles as a shopping cart.','logo-design-jeevan-mart.png'],
-  ['logo','Yak Ride','','Yak-horn mark for a ride service, set in friendly green.','logo-design-yak-ride.jpg'],
-  ['logo','College Guide Nepal','College Guide Nepal','Open book and graduation cap for an admissions guide.','logo-design-college-guide-nepal.jpg'],
-  ['logo','Saral Shikshya Tuition','Saral Shikshya',"Sub-brand lockup for the academy's tuition classes.",'logo-design-saral-shikshya-tuition.jpg'],
-  ['video','Intake announcement','Samrajya','Presenter-led reel cut tight for an upcoming study-abroad intake.','video-editing-intake'],
-  ['video','Academy feature','Saral Shikshya','On-camera piece filmed at the academy, edited with captions.','video-editing-videoo'],
-  ['video','Agency content reel','Samrajya','Talking-head social content for Samrajya Digital.','video-editing-content'],
-  ['video','MSc Cyber Security','','Course explainer with bold on-screen titles over presenter footage.','video-editing-video'],
-  ['print','+2 tuition classes standee','Saral Shikshya','Roll-up standee for science and management tuition, physical and online.','standee-tuition-classes.jpg'],
-  ['print','Entrance preparation standee','Saral Shikshya','Roll-up standee for IOE, CEE, CSIT and other entrance prep, with NEB tuition.','standee-entrance-preparation.jpg'],
-  ['print','+2 tuition special offer standee','Saral Shikshya','Offer standee with a presenter, subject lists and both class modes.','standee-special-offer.jpg'],
-  ['print','Study abroad banner','Samrajya','Wide header with landmarks, flags and a flying-student hero.','banner-baner.jpg'],
-].map(([cat, title, client, desc, f]) => { const vid = !/\.(jpg|png)$/.test(f); return { cat, title, client, desc, vid, src: 'work/' + (vid ? f + '.mp4' : f), thumb: 'work/' + (vid ? f + '.jpg' : f) }; });
-const kindName = { poster: 'Poster', logo: 'Logo', motion: 'Motion graphics', video: 'Video editing', print: 'Print' };
-const gallery = $('#gallery');
-W.forEach((w, i) => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.cat = w.cat; b.dataset.i = i;
-  b.innerHTML = `<span class="thumb"><img loading="lazy" width="400" height="400" alt=""></span><span><b></b><small></small></span>`;
-  $('img', b).src = w.thumb; $('b', b).textContent = w.title; $('small', b).textContent = [kindName[w.cat], w.client].filter(Boolean).join(', ');
-  b.setAttribute('aria-label', `${w.title}${w.client ? ', for ' + w.client : ''}. ${w.vid ? 'Play video' : 'View larger'}`);
-  if (w.vid) $('.thumb', b).insertAdjacentHTML('beforeend', '<span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg></span>');
-  b.addEventListener('click', () => view(i));
-  gallery.append(b);
-});
-const tiles = $$('.tile'), wBtns = $$('[data-w]');
-function wFilter(f) {
-  let n = 0; tiles.forEach(t => { const s = f === 'all' || t.dataset.cat === f; t.hidden = !s; n += s; });
-  $('#wcount').textContent = n; wBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.w === f));
-}
-wBtns.forEach(b => b.addEventListener('click', () => wFilter(b.dataset.w))); wFilter('all');
-const viewer = $('#viewer'); let vi = 0;
-function view(i) {
-  vi = i; const w = W[i], m = $('#vmedia');
-  m.innerHTML = '';
-  const el = document.createElement(w.vid ? 'video' : 'img');
-  if (w.vid) { el.controls = true; el.autoplay = true; el.playsInline = true; el.poster = w.thumb; } else el.alt = `${w.title}${w.client ? ' for ' + w.client : ''}`;
-  el.src = w.src; m.append(el);
-  $('#vk').textContent = [kindName[w.cat], w.client].filter(Boolean).join(', '); $('#vt').textContent = w.title; $('#vd').textContent = w.desc;
-  if (!viewer.open) viewer.showModal();
-}
-function step(d) { const vis = tiles.filter(t => !t.hidden).map(t => +t.dataset.i); const k = vis.indexOf(vi); view(vis[(k + d + vis.length) % vis.length]); }
-$('#vprev').addEventListener('click', () => step(-1)); $('#vnext').addEventListener('click', () => step(1));
-$('#vclose').addEventListener('click', () => viewer.close());
-viewer.addEventListener('close', () => { $('#vmedia').innerHTML = ''; tiles.find(t => +t.dataset.i === vi)?.focus(); });
-viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
-viewer.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-
 // nav highlight and reading progress
 const navLinks = $$('.nav ul a');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
@@ -624,7 +578,7 @@ const entries = [
   ...navLinks.map(a => ({ label: a.textContent, kind: 'Section', run: go(a.hash) })),
   ...$$('.proj').map(c => ({ label: $('h3', c).textContent, kind: 'Project', run: () => { c.hidden = false; c.scrollIntoView({ behavior: smooth, block: 'center' }); } })),
   ...$$('.rows li').map(r => ({ label: $('strong', r).textContent, kind: 'Project', run: () => { r.hidden = false; r.scrollIntoView({ behavior: smooth, block: 'center' }); } })),
-  ...W.map((w, i) => ({ label: w.title, kind: kindName[w.cat], run: () => view(i) })),
+  { label: 'Design portfolio', kind: 'Link', run: () => location.href = 'https://aayushpoudel877-collab.github.io/personal-portfolio/' },
   { label: 'Copy email', kind: 'Action', run: () => $('[data-copy]').click() },
   { label: 'Code style', kind: 'Action', run: () => { setMode('code'); toast('Code style'); } },
   { label: 'Craft style', kind: 'Action', run: () => { setMode('craft'); toast('Craft style'); } },
@@ -655,7 +609,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 $('#open-palette').addEventListener('click', openPalette);
 addEventListener('keydown', e => {
   const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
-  if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !viewer.open)) { e.preventDefault(); dlg.open ? dlg.close() : openPalette(); }
+  if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) { e.preventDefault(); dlg.open ? dlg.close() : openPalette(); }
 });
 </script>
 </body>
