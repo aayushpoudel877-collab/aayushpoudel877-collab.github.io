@@ -52,7 +52,9 @@ kbd { font: 600 12px Consolas, monospace; padding: 1px 6px; border: 1px solid rg
 /* hero: monumental name, work piece in front, one key light */
 .hero { position: relative; background: radial-gradient(ellipse 55% 60% at 50% -6%, rgb(190 205 255 / .2), transparent 70%), var(--night); color: var(--night-ink); min-height: calc(100svh - 64px); display: grid; grid-template-rows: 1fr auto; overflow: hidden; isolation: isolate; }
 .stage { position: relative; padding: clamp(28px, 5vh, 56px) var(--pad) 0; display: grid; place-items: start center; }
-.hero h1 { position: relative; z-index: 1; width: 100%; text-transform: uppercase; font-weight: 700; letter-spacing: -.045em; line-height: .8; text-align: center; background: linear-gradient(180deg, #FFFFFF 15%, #9AA6BD 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 { position: relative; z-index: 1; width: 100%; text-transform: uppercase; font-weight: 700; letter-spacing: -.045em; line-height: .8; text-align: center; background: linear-gradient(100deg, #F4F6FB 0%, #8FB0FF 14%, #A98BFF 28%, #FF5C9A 42%, #FFC266 56%, #F4F6FB 70%, #8FB0FF 84%, #F4F6FB 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 14s linear infinite; }
+/* colours from the avatar's shirt and crest flow slowly through the name */
+@keyframes flow { to { background-position: 300% 0; } }
 .hero h1 span { display: inline-block; white-space: nowrap; font-size: var(--fit, 19vw); }
 .avatar { position: absolute; z-index: 2; left: 50%; top: clamp(60px, 9.5vw, 150px); width: clamp(230px, 31vw, 470px); aspect-ratio: 665 / 900; translate: -50% 0; }
 .avatar { perspective: 1100px; --rx: 0deg; --ry: 0deg; --hx: 0px; --hy: 0px; }
